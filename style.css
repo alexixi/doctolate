@@ -441,7 +441,8 @@ header {
   flex-direction: column;
   justify-content: space-between;
   gap: 34px;
-  color: var(--deep)
+  color: var(--deep);
+  transition: all 0.1s ease-in;
 }
 
 .q p {
@@ -460,6 +461,10 @@ header {
 
 .q:nth-child(3) {
   background: var(--peach)
+}
+
+.q:hover {
+  scale: 1.02;
 }
 
 .who {
@@ -601,5 +606,142 @@ footer {
 
   html {
     scroll-behavior: auto
+  }
+}
+
+/* ---------- animations (à coller à la fin de ton CSS) ---------- */
+.q:hover {
+  scale: 1.02;
+}
+
+.block {
+  transition: scale .2s ease-out;
+}
+
+.block:hover {
+  scale: 1.015;
+}
+
+.row {
+  transition: background .2s;
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--peach) 25%, transparent);
+}
+
+.big i {
+  font-style: normal;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    translate: 28px 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes drift {
+  50% {
+    translate: -26px 20px;
+  }
+}
+
+@keyframes tilt {
+  from {
+    transform: rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* chargement : une seule séquence, du titre au tableau */
+  .hero h1 {
+    animation: rise .8s .10s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .hero h1 span {
+    animation: rise .8s .25s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .hero .sub {
+    animation: rise .8s .45s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .hero .btn {
+    animation: rise .8s .60s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .stage::before {
+    animation: tilt 1s .2s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .row {
+    animation: slide .6s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .row:nth-of-type(1) {
+    animation-delay: .70s;
+  }
+
+  .row:nth-of-type(2) {
+    animation-delay: .85s;
+  }
+
+  .row:nth-of-type(3) {
+    animation-delay: 1.00s;
+  }
+
+  .chip {
+    animation: pop .7s .5s cubic-bezier(.3, 1.5, .5, 1) both, float 5s 1.4s ease-in-out infinite;
+  }
+
+  .c2 {
+    animation-delay: .8s, 1.9s;
+  }
+
+  /* apparition au scroll (classes ajoutées par animations.js) */
+  .js .rv {
+    opacity: 0;
+    translate: 0 32px;
+    transition: opacity .7s var(--d, 0s) ease-out,
+      translate .7s var(--d, 0s) cubic-bezier(.2, .8, .2, 1),
+      scale .2s ease-out;
+  }
+
+  .js .rv.in {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .js .b3 .track::after {
+    width: 0;
+    transition: width 1.4s .5s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .js .b3.in .track::after {
+    width: 70%;
+  }
+
+  /* cercles du bloc final */
+  .cta::before {
+    animation: drift 9s ease-in-out infinite;
+  }
+
+  .cta::after {
+    animation: drift 11s ease-in-out infinite reverse;
   }
 }
